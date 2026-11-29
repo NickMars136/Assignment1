@@ -43488,7 +43488,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
   maxHealth: 1
-  fireRate: 50
+  fireRate: 1
+  detectionRange: 8
+  targetTag: Player
 --- !u!1 &2044465418
 GameObject:
   m_ObjectHideFlags: 0
