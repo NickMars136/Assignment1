@@ -1,5 +1,7 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
 [RequireComponent(typeof(Animator))]
@@ -13,7 +15,7 @@ public class PlayerController : MonoBehaviour
     public float dashDuration = 0.2f;
     private bool isDashing;
     [SerializeField] private int maxLives = 4;
-    private int lives = 3;
+    public int lives = 3;
 
     public void setLives(int lifeValue)
     {
@@ -91,11 +93,17 @@ public class PlayerController : MonoBehaviour
             anim.SetTrigger("isAtk");
         }
         Spriteflip(moveX);
+        
         if (Input.GetKeyDown(KeyCode.LeftShift) && !isDashing)
         {
             StartCoroutine(Dash());
         }
-        anim.SetBool("isGrounded", isGrounded);
+        if (lives <= 0)
+        {
+            SceneManager.LoadScene("Title");
+        }
+    
+    anim.SetBool("isGrounded", isGrounded);
         anim.SetFloat("moveX", Mathf.Abs(moveX));
     }
     private System.Collections.IEnumerator Dash()
@@ -138,5 +146,12 @@ public class PlayerController : MonoBehaviour
         JumpForceCoroutine = null;
         currentPowerupDuration = 0;
         Debug.Log($"Jump Force: {jumpForce} | Baseline: {intialJumpForce}");
+    }
+   public void GameOver()
+    {
+        if (lives <= 0)
+        {
+            SceneManager.LoadScene("Title");
+        }
     }
 }

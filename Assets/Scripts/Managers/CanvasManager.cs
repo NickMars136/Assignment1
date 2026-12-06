@@ -5,80 +5,139 @@ using UnityEngine.UI;
 
 public class CanvasManager : MonoBehaviour
 {
-
     private enum MenuType
     {
         MainMenu,
         SettingsMenu,
-        PauseMenu
+        PauseMenu,
+        None
     }
 
+    [Header("UI Elements")]
+    [SerializeField] private Button startButton;
+    [SerializeField] private Button settingsButton;
+    [SerializeField] private Button quitButton;
+    [SerializeField] private Button backButton;
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button mainMenuButton;
 
-    [Header("Ui Elements")]
-    [SerializeField] Button startButton;
-    [SerializeField] Button settingsButton;
-    [SerializeField] Button quitButton;
-    [SerializeField] Button backButton;
-    [SerializeField] Button resumeButton;
-    [SerializeField] Button mainMenuButton;
-
-    [Header("in Game UI")]
-
+    [Header("In Game UI")]
     [SerializeField] private TMP_Text livesText;
-
 
     [Header("Menus References")]
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject settingsMenu;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+void Start()
     {
+        Time.timeScale = 1f;
+
         if (startButton)
-            startButton.onClick.AddListener(() => SceneManager.LoadScene("Game"));
+            startButton.onClick.AddListener(StartGame);
+
         if (settingsButton)
             settingsButton.onClick.AddListener(() => SetMenu(MenuType.SettingsMenu));
-        if (mainMenuButton)
-            mainMenuButton.onClick.AddListener(() => SceneManager.LoadScene("MainMenu"));
+
         if (quitButton)
             quitButton.onClick.AddListener(QuitButtonClicked);
+
         if (backButton)
             backButton.onClick.AddListener(() => SetMenu(MenuType.MainMenu));
+
         if (resumeButton)
-            resumeButton.onClick.AddListener(() => SetMenu(MenuType.PauseMenu));
+            resumeButton.onClick.AddListener(ResumeGame);
+
+        if (mainMenuButton)
+            mainMenuButton.onClick.AddListener(LoadMainMenu);
+
+        if (pauseMenu)
+            pauseMenu.SetActive(false);
+        else
+            Debug.LogWarning("Pause Menu is not assigned!");
     }
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            Debug.Log("P KEY PRESSED");
+
+            if (pauseMenu == null)
+            {
+                Debug.LogError("Pause Menu is NOT assigned!");
+                return;
+            }
+
+            if (pauseMenu.activeSelf)
+            {
+                ResumeGame();
+            }
+            else
+            {
+                PauseGame();
+            }
+        }
+    }
+
+    private void PauseGame()
+    {
+        SetMenu(MenuType.PauseMenu);
+        Debug.Log("GAME PAUSED");
+    }
+
+    private void ResumeGame()
+    {
+        SetMenu(MenuType.None);
+        Debug.Log("GAME RESUMED");
+    }
+
+    private void StartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Game");
+    }
+    private void LoadMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Title");
+    }
+
+    private void SetMenu(MenuType type)
+    {
+        if (mainMenu)
+            mainMenu.SetActive(type == MenuType.MainMenu);
+
+        if (settingsMenu)
+            settingsMenu.SetActive(type == MenuType.SettingsMenu);
+
+        if (pauseMenu)
+            pauseMenu.SetActive(type == MenuType.PauseMenu);
+
+        Time.timeScale = type == MenuType.PauseMenu ? 0f : 1f;
+    }
+
+    private void QuitButtonClicked()
+    {
+        Time.timeScale = 1f;
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
     private void OnDestroy()
     {
         if (startButton)
-            startButton.onClick.RemoveAllListeners();
-        if (settingsButton)
-            settingsButton.onClick.RemoveAllListeners();
-        if (mainMenuButton)
-            mainMenuButton.onClick.RemoveAllListeners();
+            startButton.onClick.RemoveListener(StartGame);
+
         if (quitButton)
-            quitButton.onClick.RemoveAllListeners();
-        if (backButton)
-            backButton.onClick.RemoveAllListeners();
+            quitButton.onClick.RemoveListener(QuitButtonClicked);
+
         if (resumeButton)
-            resumeButton.onClick.RemoveAllListeners();
-    }
-    void QuitButtonClicked()
-    {
-        #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-        #else
-        Application.Quit();
-        #endif
-    }
+            resumeButton.onClick.RemoveListener(ResumeGame);
 
-    void SetMenu(MenuType type)
-    {
-        if (mainMenu) mainMenu.SetActive(type == MenuType.MainMenu);
-        if (settingsMenu) settingsMenu.SetActive(type == MenuType.SettingsMenu);
-        if (pauseMenu) pauseMenu.SetActive(type == MenuType.PauseMenu);
-    }   
-    
-
-    
+        if (mainMenuButton)
+            mainMenuButton.onClick.RemoveListener(LoadMainMenu);
+    }
 }

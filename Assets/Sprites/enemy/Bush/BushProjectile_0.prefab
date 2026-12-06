@@ -107,7 +107,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   lifetime: 5
-  initVelocity: {x: 0, y: 0}
+  faction: 1
+  damage: 5
 --- !u!50 &5823968577259363325
 Rigidbody2D:
   serializedVersion: 5
