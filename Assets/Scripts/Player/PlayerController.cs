@@ -100,7 +100,7 @@ public class PlayerController : MonoBehaviour
         }
         if (lives <= 0)
         {
-            SceneManager.LoadScene("Title");
+            SceneManager.LoadScene("GameOver");
         }
     
     anim.SetBool("isGrounded", isGrounded);
@@ -151,7 +151,7 @@ public class PlayerController : MonoBehaviour
     {
         if (lives <= 0)
         {
-            SceneManager.LoadScene("Title");
+            SceneManager.LoadScene("GameOver");
         }
     }
 }

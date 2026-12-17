@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
 public class CanvasManager : MonoBehaviour
 {
     private enum MenuType
@@ -28,7 +27,8 @@ public class CanvasManager : MonoBehaviour
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject settingsMenu;
-void Start()
+    [SerializeField] private GameObject GameOver;
+    void Start()
     {
         Time.timeScale = 1f;
 
@@ -52,6 +52,8 @@ void Start()
 
         if (pauseMenu)
             pauseMenu.SetActive(false);
+        if (GameOver)
+            GameOver.SetActive(false);
         else
             Debug.LogWarning("Pause Menu is not assigned!");
     }
