@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 6246793357279493518}
   - component: {fileID: 3066294041444076862}
   - component: {fileID: 3262891970432521027}
-  - component: {fileID: 6883339456647703595}
   - component: {fileID: 9097237630310081855}
   m_Layer: 0
   m_Name: Bush monster
@@ -132,7 +131,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 0.49, y: 0.26}
     newSize: {x: 0.49, y: 0.26}
     adaptiveTilingThreshold: 0.5
@@ -168,20 +167,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &6883339456647703595
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1961492351901260275}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 816168037db219547b905ea074164b12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BushMonster
-  maxHealth: 0
-  xVel: 2
 --- !u!95 &9097237630310081855
 Animator:
   serializedVersion: 7

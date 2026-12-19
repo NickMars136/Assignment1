@@ -1,10 +1,12 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
 [RequireComponent(typeof(Animator))]
+
 public class PlayerController : MonoBehaviour
 
 {
@@ -56,6 +58,9 @@ public class PlayerController : MonoBehaviour
     public float initialPowerupDuration = 10;
     private float intialJumpForce = 7.5f;
     private Coroutine JumpForceCoroutine = null;
+    [SerializeField] public AudioClip sword_slice;
+    [SerializeField] public AudioSource audioSource;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -91,6 +96,7 @@ public class PlayerController : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             anim.SetTrigger("isAtk");
+            audioSource.PlayOneShot(sword_slice);
         }
         Spriteflip(moveX);
         

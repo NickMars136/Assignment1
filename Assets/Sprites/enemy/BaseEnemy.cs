@@ -8,7 +8,7 @@ public abstract class BaseEnemy : MonoBehaviour
     protected Animator anima;
     protected int health;
 
-    [SerializeField] protected int maxHealth = 3;
+    [SerializeField] protected int maxHealth = 2;
 
     public virtual void Start()
     {
@@ -17,8 +17,8 @@ public abstract class BaseEnemy : MonoBehaviour
 
         if (maxHealth <= 0)
         {
-            maxHealth = 3;
-            Debug.LogWarning("BaseEnemy: MaxHealth not defined - setting to a default 3");
+            maxHealth = 2;
+            Debug.LogWarning("BaseEnemy: MaxHealth not defined - setting to a default 2");
         }
 
         health = maxHealth;

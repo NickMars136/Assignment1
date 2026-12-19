@@ -9,6 +9,8 @@ public class Shoot : MonoBehaviour
     [SerializeField] private Transform spawnPointLeft;
     [SerializeField] private Transform spawnPointRight;
     [SerializeField] private Projectile projectilePrefab;
+    [SerializeField] public AudioSource audioSource;
+    [SerializeField] public AudioClip shootFX;
 
     private Vector2 leftShotVelocity;
 
@@ -49,12 +51,14 @@ public class Shoot : MonoBehaviour
             curProjectile = Instantiate(projectilePrefab, spawnPointRight.position, Quaternion.identity);
             curProjectile.SetVelocity(initShotVelocity);
             OnShotFired?.Invoke(initShotVelocity); // Notify subscribers that a shot has been fired
+            audioSource.PlayOneShot(shootFX);
         }
         else
         {
             curProjectile = Instantiate(projectilePrefab, spawnPointLeft.position, Quaternion.identity);
             curProjectile.SetVelocity(leftShotVelocity);
             OnShotFired?.Invoke(leftShotVelocity); // Notify subscribers that a shot has been fired
+            audioSource.PlayOneShot(shootFX);
         }
     }
 }
