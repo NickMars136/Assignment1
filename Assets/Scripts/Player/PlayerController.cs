@@ -61,6 +61,14 @@ public class PlayerController : MonoBehaviour
     [SerializeField] public AudioClip sword_slice;
     [SerializeField] public AudioSource audioSource;
 
+    [Header("Attack")]
+    [SerializeField] private int attackDamage = 1;
+    [SerializeField] private float attackRadius = 0.8f;
+    [SerializeField] private float attackReach = 0.8f; // how far in front of the player the swing lands
+
+    [Header("Falling")]
+    [SerializeField] private float fallDeathY = -30f; // below this height the player dies
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -76,6 +84,14 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Ignore input while the game is paused
+        if (Time.timeScale == 0f) return;
+
+        if (transform.position.y < fallDeathY)
+        {
+            lives = 0;
+        }
+
         if (rb.linearVelocityY <= 0f)
         {
             isGrounded = Physics2D.OverlapCircle(GroundCheckPos.position, groundCheckRadius, groundlayer);
@@ -97,9 +113,10 @@ public class PlayerController : MonoBehaviour
         {
             anim.SetTrigger("isAtk");
             audioSource.PlayOneShot(sword_slice);
+            Attack();
         }
         Spriteflip(moveX);
-        
+
         if (Input.GetKeyDown(KeyCode.LeftShift) && !isDashing)
         {
             StartCoroutine(Dash());
@@ -108,8 +125,8 @@ public class PlayerController : MonoBehaviour
         {
             SceneManager.LoadScene("GameOver");
         }
-    
-    anim.SetBool("isGrounded", isGrounded);
+
+        anim.SetBool("isGrounded", isGrounded);
         anim.SetFloat("moveX", Mathf.Abs(moveX));
     }
     private System.Collections.IEnumerator Dash()
@@ -125,7 +142,35 @@ public class PlayerController : MonoBehaviour
 
         isDashing = false;
     }
-    void Spriteflip(float moveX) => sr.flipX = (moveX < 0f);
+    void Spriteflip(float moveX)
+    {
+        // Only turn when there is input, so the player keeps facing the way they last moved
+        if (moveX != 0f) sr.flipX = moveX < 0f;
+    }
+
+    private Vector2 AttackCenter()
+    {
+        float direction = (sr != null && sr.flipX) ? -1f : 1f;
+        return (Vector2)transform.position + Vector2.right * direction * attackReach;
+    }
+
+    private void Attack()
+    {
+        foreach (Collider2D hit in Physics2D.OverlapCircleAll(AttackCenter(), attackRadius))
+        {
+            if (hit.CompareTag("Enemy") && hit.TryGetComponent(out BaseEnemy enemy))
+            {
+                enemy.TakeDamage(attackDamage);
+            }
+        }
+    }
+
+    // Shows the sword's hit area in the Scene view when the player is selected
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(AttackCenter(), attackRadius);
+    }
 
     public void JumpForceChange()
     {
@@ -153,7 +198,7 @@ public class PlayerController : MonoBehaviour
         currentPowerupDuration = 0;
         Debug.Log($"Jump Force: {jumpForce} | Baseline: {intialJumpForce}");
     }
-   public void GameOver()
+    public void GameOver()
     {
         if (lives <= 0)
         {

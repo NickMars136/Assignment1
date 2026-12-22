@@ -629,6 +629,8 @@ GameObject:
   m_Component:
   - component: {fileID: 228555673}
   - component: {fileID: 228555672}
+  - component: {fileID: 228555675}
+  - component: {fileID: 228555674}
   m_Layer: 0
   m_Name: Portal
   m_TagString: Untagged
@@ -704,12 +706,71 @@ Transform:
   m_GameObject: {fileID: 228555671}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 269.77, y: -7.43, z: 0}
+  m_LocalPosition: {x: 269.43, y: -7.41, z: 30}
   m_LocalScale: {x: 1.3536, y: 1.3536, z: 1.3536}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &228555674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228555671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b0b05632cc2994884007d98434ff57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  sceneToLoad: YouWinScreen
+--- !u!61 &228555675
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228555671}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 4.98, y: 4.98}
+    newSize: {x: 4.98, y: 4.98}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 4.98, y: 4.98}
+  m_EdgeRadius: 0
 --- !u!1 &235405639
 GameObject:
   m_ObjectHideFlags: 0
@@ -1129,7 +1190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1193720233777515357, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Simulated
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1681327966810821920, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Size.x
@@ -1277,7 +1338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fee2062e2a3a245b758b1c50260aa5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BushMonster
-  maxHealth: 3
+  maxHealth: 2
   xVel: 2
 --- !u!114 &362212730
 MonoBehaviour:
@@ -1291,8 +1352,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4031b5f2c3df84d46a4a5a140e4b11cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  maxHealth: 1
-  fireRate: 1
+  maxHealth: 2
+  fireRate: 3
   detectionRange: 8
   targetTag: Player
 --- !u!114 &362212731
@@ -2188,7 +2249,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1193720233777515357, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Simulated
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1681327966810821920, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Size.x
@@ -2336,7 +2397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fee2062e2a3a245b758b1c50260aa5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BushMonster
-  maxHealth: 3
+  maxHealth: 2
   xVel: 2
 --- !u!114 &876739167
 MonoBehaviour:
@@ -2350,8 +2411,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4031b5f2c3df84d46a4a5a140e4b11cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  maxHealth: 1
-  fireRate: 1
+  maxHealth: 2
+  fireRate: 3
   detectionRange: 8
   targetTag: Player
 --- !u!114 &876739168
@@ -3064,7 +3125,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1193720233777515357, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Simulated
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1681327966810821920, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Size.x
@@ -3212,7 +3273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fee2062e2a3a245b758b1c50260aa5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BushMonster
-  maxHealth: 3
+  maxHealth: 2
   xVel: 2
 --- !u!114 &1471680506
 MonoBehaviour:
@@ -3226,8 +3287,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4031b5f2c3df84d46a4a5a140e4b11cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  maxHealth: 1
-  fireRate: 1
+  maxHealth: 2
+  fireRate: 3
   detectionRange: 8
   targetTag: Player
 --- !u!114 &1471680507
@@ -45887,7 +45948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1193720233777515357, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Simulated
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1681327966810821920, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Size.x
@@ -46035,7 +46096,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fee2062e2a3a245b758b1c50260aa5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BushMonster
-  maxHealth: 3
+  maxHealth: 2
   xVel: 2
 --- !u!114 &1666193747
 MonoBehaviour:
@@ -46049,8 +46110,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4031b5f2c3df84d46a4a5a140e4b11cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  maxHealth: 1
-  fireRate: 1
+  maxHealth: 2
+  fireRate: 3
   detectionRange: 8
   targetTag: Player
 --- !u!114 &1666193748
@@ -46365,7 +46426,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1193720233777515357, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Simulated
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1681327966810821920, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Size.x
@@ -46513,7 +46574,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fee2062e2a3a245b758b1c50260aa5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BushMonster
-  maxHealth: 3
+  maxHealth: 2
   xVel: 2
 --- !u!114 &1768489971
 MonoBehaviour:
@@ -46527,8 +46588,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4031b5f2c3df84d46a4a5a140e4b11cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  maxHealth: 1
-  fireRate: 1
+  maxHealth: 2
+  fireRate: 3
   detectionRange: 8
   targetTag: Player
 --- !u!114 &1768489972
@@ -46627,7 +46688,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -100
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7412728613680555930, guid: 1c3bb340068644248a3170c58c16a1ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -46859,7 +46920,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1193720233777515357, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Simulated
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1681327966810821920, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Size.x
@@ -47007,7 +47068,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fee2062e2a3a245b758b1c50260aa5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BushMonster
-  maxHealth: 3
+  maxHealth: 2
   xVel: 2
 --- !u!114 &1995829412
 MonoBehaviour:
@@ -47021,8 +47082,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4031b5f2c3df84d46a4a5a140e4b11cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  maxHealth: 1
-  fireRate: 1
+  maxHealth: 2
+  fireRate: 3
   detectionRange: 8
   targetTag: Player
 --- !u!114 &1995829413
@@ -47220,7 +47281,7 @@ Transform:
   m_GameObject: {fileID: 2005578685}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.14, y: 2.54, z: 0}
+  m_LocalPosition: {x: -0.8, y: 2.46, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -47255,6 +47316,10 @@ MonoBehaviour:
   initialPowerupDuration: 10
   sword_slice: {fileID: 8300000, guid: 2e5b0fd8bbb4d984b9d7753ade1e1ae3, type: 3}
   audioSource: {fileID: 974305223}
+  attackDamage: 1
+  attackRadius: 0.8
+  attackReach: 0.8
+  fallDeathY: -30
 --- !u!95 &2005578691
 Animator:
   serializedVersion: 7
@@ -47426,8 +47491,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4031b5f2c3df84d46a4a5a140e4b11cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  maxHealth: 1
-  fireRate: 1
+  maxHealth: 2
+  fireRate: 3
   detectionRange: 8
   targetTag: Player
 --- !u!114 &2027339861
@@ -47442,7 +47507,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fee2062e2a3a245b758b1c50260aa5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BushMonster
-  maxHealth: 3
+  maxHealth: 2
   xVel: 2
 --- !u!1 &2044465418
 GameObject:
@@ -47516,11 +47581,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4301961144917488350, guid: ad474887f3b312d42840a86f1980c2c1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.98
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 4301961144917488350, guid: ad474887f3b312d42840a86f1980c2c1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 13.82
+      value: 23.86
       objectReference: {fileID: 0}
     - target: {fileID: 4301961144917488350, guid: ad474887f3b312d42840a86f1980c2c1, type: 3}
       propertyPath: m_LocalPosition.z
@@ -47585,7 +47650,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1193720233777515357, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Simulated
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1681327966810821920, guid: bb7735b98841aa74cb476c85d89dae29, type: 3}
       propertyPath: m_Size.x
@@ -47725,11 +47790,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1568511590852722423, guid: 5ac279421f6a9be49a25ccee741f4d94, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.47
+      value: -2.65
       objectReference: {fileID: 0}
     - target: {fileID: 1568511590852722423, guid: 5ac279421f6a9be49a25ccee741f4d94, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 13.74
+      value: 23.85
       objectReference: {fileID: 0}
     - target: {fileID: 1568511590852722423, guid: 5ac279421f6a9be49a25ccee741f4d94, type: 3}
       propertyPath: m_LocalPosition.z

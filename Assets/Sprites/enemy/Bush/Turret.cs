@@ -18,6 +18,8 @@ public class Turret : BaseEnemy
 
     public override void Start()
     {
+        base.Start(); // sets up health, sr and anima so TakeDamage works
+
         shoot = GetComponent<Shoot>();
         anim = GetComponent<Animator>();
 
