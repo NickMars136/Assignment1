@@ -640,6 +640,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4484545678330131724, guid: 307adb3f6ebf94541b55427ce64fc75a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7412728613680555930, guid: 1c3bb340068644248a3170c58c16a1ed, type: 3}
     - target: {fileID: 7709176497811788037, guid: 307adb3f6ebf94541b55427ce64fc75a, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -760,7 +764,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bc7b54fff1722a4b8e2c0983a33bc82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverManager
-  gameOverPanel: {fileID: 0}
+  audioMixer: {fileID: 0}
+  musicSource: {fileID: 0}
+  soundEffectSource: {fileID: 0}
+  mainMenuMusic: {fileID: 0}
+  gameMusic: {fileID: 0}
+  scoreSound: {fileID: 0}
+  playerDeathSound: {fileID: 0}
 --- !u!1 &1337421726
 GameObject:
   m_ObjectHideFlags: 0
