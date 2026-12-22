@@ -41,8 +41,9 @@ public class CanvasManager : MonoBehaviour
         if (quitButton)
             quitButton.onClick.AddListener(QuitButtonClicked);
 
-        if (backButton)
-            backButton.onClick.AddListener(() => SetMenu(MenuType.MainMenu));
+        if(backButton)
+            backButton.onClick.AddListener(() =>
+             SetMenu(pauseMenu ? MenuType.PauseMenu : MenuType.MainMenu));
 
         if (resumeButton)
             resumeButton.onClick.AddListener(ResumeGame);
@@ -114,7 +115,9 @@ public class CanvasManager : MonoBehaviour
         if (pauseMenu)
             pauseMenu.SetActive(type == MenuType.PauseMenu);
 
-        Time.timeScale = type == MenuType.PauseMenu ? 0f : 1f;
+        bool paused = type == MenuType.PauseMenu
+            || (type == MenuType.SettingsMenu && pauseMenu);
+        Time.timeScale = paused ? 0f : 1f;
     }
 
     private void QuitButtonClicked()
